@@ -4,14 +4,26 @@ const projectDetails = {
   agents: {
     category: 'GENERATIVE AI / MULTI-AGENT SYSTEMS',
     title: 'AI Multi-Agent Product Integration Hub',
-    description: 'A production-oriented multi-agent LLM system designed to coordinate tools and product integrations through structured orchestration. The project combines an API layer, persistent storage, and resilient processing.',
-    highlights: [
-      'Designed structured tool orchestration with LangGraph for a multi-agent LLM system.',
-      'Built scalable API endpoints and persistent storage mechanisms for reliable system behavior.',
-      'Implemented retry logic and queue-based processing to improve fault tolerance.'
+    description: 'An online store where customers shop by chatting with AI agents, in English and Egyptian Arabic. The AI is treated as an untrusted client: it can suggest an order, but only the customer can place one. Built in a team of two and tested with sample data; not live with real customers yet.',
+    metrics: [['105 / 105', 'Evaluation steps passed in the latest live-model run'], ['23 / 23', 'Test searches right, versus about half with embeddings alone']],
+    features: [
+      'Finds products by need, not only by name: “something to ease my neck” finds the laptop stand.',
+      'Builds, changes and tracks orders in a chat, or with buttons on the page.',
+      'Hands questions it can’t answer to the store team, and shows the reply to the customer.',
+      'Supports customer accounts, delivery tracking, refunds and Stripe checkout, with a simulated payment page for testing.',
+      'Gives the store owner an assistant that reports sales and drafts replies and changes. Nothing happens without approval.',
+      'Shows every AI conversation with the agent’s choice, response time and cost.',
+      'Connects to a customer’s own AI app through MCP. It can prepare an order, never place it.'
     ],
-    stack: ['Python', 'FastAPI', 'LangGraph', 'PostgreSQL', 'Redis', 'Docker'],
-    repo: null
+    highlights: [
+      'Redesigned the four LangGraph agents after they claimed changes they hadn’t made. The model now only chooses an action, and code performs it and writes the confirmation.',
+      'Kept order and payment permissions out of every agent’s reach, so a prompt injection can’t place an order.',
+      'Added an LLM selection step to semantic search, so it can also answer that nothing fits.',
+      'Wrote an evaluation suite that replays customer conversations with the live model and checks the outcome, not the wording.',
+      'Built the MCP server, the owner’s assistant, the AI activity view and the right-to-left Arabic store page.'
+    ],
+    stack: ['Python', 'LangGraph', 'FastAPI', 'TypeScript', 'PostgreSQL', 'Redis', 'MCP', 'Docker'],
+    repo: null // add the link when the repository is public
   },
   university: {
     category: 'GENERATIVE AI / RETRIEVAL-AUGMENTED GENERATION',
@@ -130,6 +142,11 @@ document.querySelectorAll('.project-open').forEach(button => {
         metrics.append(metric);
       });
       dialogContent.append(metrics);
+    }
+    if (project.features) {
+      const features = element('ul', 'dialog-list');
+      project.features.forEach(feature => features.append(element('li', '', feature)));
+      dialogContent.append(element('h3', 'dialog-subtitle', 'What it does'), features);
     }
     dialogContent.append(element('h3', 'dialog-subtitle', 'What I built'));
     const list = element('ul', 'dialog-list');
