@@ -25,6 +25,30 @@ const projectDetails = {
     stack: ['Python', 'LangGraph', 'FastAPI', 'TypeScript', 'PostgreSQL', 'Redis', 'MCP', 'Docker'],
     repo: null // add the link when the repository is public
   },
+  itqan: {
+    category: 'FULL-STACK / LEARNING PLATFORM',
+    title: 'ITQAN Learning Platform',
+    description: 'My own full-stack learning platform, designed for one-to-one and group classes over Microsoft Teams. It is still in development.',
+    highlights: [
+      'Building separate student, tutor and admin portals.',
+      'Designed for one-to-one and group classes over Microsoft Teams.',
+      'Developed in Cursor with AI-assisted coding.'
+    ],
+    stack: ['Next.js', 'FastAPI', 'PostgreSQL', 'Redis', 'Docker'],
+    repo: null
+  },
+  enquiry: {
+    category: 'GENERATIVE AI / WORKFLOW AUTOMATION',
+    title: 'AI Enquiry-Management Workflow',
+    description: 'A demo workflow that receives customer enquiries, classifies them and drafts a suggested reply for a person to review.',
+    highlights: [
+      'Built the workflow in n8n with GPT-4o and webhooks.',
+      'Added input validation and checks on the model’s output.',
+      'Added human review before any reply is sent.'
+    ],
+    stack: ['n8n', 'GPT-4o', 'Webhooks'],
+    repo: null
+  },
   university: {
     category: 'GENERATIVE AI / RETRIEVAL-AUGMENTED GENERATION',
     title: 'University AI Assistant Agent',
@@ -107,7 +131,7 @@ document.querySelectorAll('.filter').forEach(button => {
       card.hidden = filter !== 'all' && card.dataset.category !== filter;
       if (!card.hidden) count += 1;
     });
-    const label = filter === 'all' ? 'all projects' : filter === 'generative' ? 'Generative AI projects' : 'Computer vision projects';
+    const label = filter === 'all' ? 'all projects' : filter === 'generative' ? 'Generative AI projects' : filter === 'fullstack' ? 'Full-stack projects' : 'Computer vision projects';
     document.getElementById('filter-status').textContent = `Showing ${count} ${label}.`;
   });
 });
